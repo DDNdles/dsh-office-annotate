@@ -2618,37 +2618,46 @@ window.__ModuleLoader__.load({
         locale: NS,
       }, ActionComponent));
 
-      // Register native shortcut Ctrl+Shift+X / Cmd+Shift+X
+      // Register native shortcut Ctrl+Shift+X / Cmd+Shift+X on supported profiles.
+      // Note: DSH's ShortcutRegistry validates all 6 profiles eagerly on register();
+      // `KeyX` is reserved on `desktop:linux` and unsupported on `web:linux`, so omit
+      // both Linux profiles here and guard with try/catch so a shortcut policy change
+      // or binding conflict can never roll back the plugin.
       const shortcuts = ctx.get?.('shortcuts') ?? ctx.shortcuts;
       let nativeShortcutRegistered = false;
       if (typeof shortcuts?.register === 'function') {
-        nativeShortcutRegistered = true;
-        ctx.effect(() => shortcuts.register({
-          id: 'officeAnnotate.toggle',
-          label: () => translate(getLang(), 'shortcut.label'),
-          aliases: ['ask for changes', 'annotate pdf', 'office annotate', '框选提要求'],
-          defaults: {
-            'desktop:macos': { code: 'KeyX', modifiers: ['primary', 'shift'] },
-            'desktop:windows': { code: 'KeyX', modifiers: ['primary', 'shift'] },
-            'desktop:linux': { code: 'KeyX', modifiers: ['primary', 'shift'] },
-            'web:macos': { code: 'KeyX', modifiers: ['primary', 'shift'] },
-            'web:windows': { code: 'KeyX', modifiers: ['primary', 'shift'] },
-            'web:linux': { code: 'KeyX', modifiers: ['primary', 'shift'] },
-          },
-          regions: ['page', 'editable'],
-          modals: [],
-          resolve: () => {
-            const ctrl = runtime.getVisibleController();
-            if (!ctrl) {
-              return { status: 'blocked', reason: translate(getLang(), 'shortcut.unavailable') };
-            }
-            return { status: 'handled', run: () => ctrl.toggleMode() };
-          },
-        }), `${PLUGIN_ID}: shortcut`);
+        try {
+          const disposeShortcut = shortcuts.register({
+            id: 'officeAnnotate.toggle',
+            label: () => translate(getLang(), 'shortcut.label'),
+            aliases: ['ask for changes', 'annotate pdf', 'office annotate', '框选提要求'],
+            defaults: {
+              'desktop:macos': { code: 'KeyX', modifiers: ['primary', 'shift'] },
+              'desktop:windows': { code: 'KeyX', modifiers: ['primary', 'shift'] },
+              'web:macos': { code: 'KeyX', modifiers: ['primary', 'shift'] },
+              'web:windows': { code: 'KeyX', modifiers: ['primary', 'shift'] },
+            },
+            regions: ['page', 'editable'],
+            modals: [],
+            resolve: () => {
+              const ctrl = runtime.getVisibleController();
+              if (!ctrl) {
+                return { status: 'blocked', reason: translate(getLang(), 'shortcut.unavailable') };
+              }
+              return { status: 'handled', run: () => ctrl.toggleMode() };
+            },
+          });
+          ctx.effect(() => disposeShortcut, `${PLUGIN_ID}: shortcut`);
+          nativeShortcutRegistered = true;
+        } catch {
+          nativeShortcutRegistered = false;
+        }
       }
 
-      // Defensive keydown fallback if shortcuts service is unavailable
-      if (!nativeShortcutRegistered && typeof window !== 'undefined') {
+      // Defensive keydown fallback when shortcuts service is unavailable, rejected,
+      // or running on Linux (where native shortcut defaults are omitted).
+      const isLinux = typeof navigator !== 'undefined' && /linux/i.test(navigator.platform || navigator.userAgent || '');
+      if ((!nativeShortcutRegistered || isLinux) && typeof window !== 'undefined') {
         const onKeyDown = (e) => {
           const primary = isMacPlatform() ? e.metaKey : e.ctrlKey;
           if (!primary || !e.shiftKey || e.altKey || e.code !== 'KeyX') return;

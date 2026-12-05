@@ -514,6 +514,8 @@ test('apply(ctx) registers slot, locales, shortcut, styles, bridge and cleans up
   assert.equal(registeredLocales[0].ns, 'dsh-office-annotate');
   assert.equal(registeredShortcuts.length, 1);
   assert.equal(registeredShortcuts[0].defaults['desktop:windows'].code, 'KeyX');
+  assert.equal(registeredShortcuts[0].defaults['desktop:linux'], undefined);
+  assert.equal(registeredShortcuts[0].defaults['web:linux'], undefined);
   assert.equal(styleNodes.length, 1);
   assert.ok(sandbox.globalThis.__DSH_OFFICE_ANNOTATE__);
   assert.equal(sandbox.globalThis.__DSH_OFFICE_ANNOTATE__.getState().lang, 'zh');
@@ -525,4 +527,32 @@ test('apply(ctx) registers slot, locales, shortcut, styles, bridge and cleans up
   assert.equal(registeredShortcuts.length, 0);
   assert.equal(styleNodes.length, 0);
   assert.equal(sandbox.globalThis.__DSH_OFFICE_ANNOTATE__, undefined);
+});
+
+test('apply(ctx) survives shortcut registration failure and satisfies DSH 6-profile shortcut rules', () => {
+  const { mod, sandbox } = loadClientPlugin();
+  const registeredSlots = [];
+  const listeners = [];
+  sandbox.window.addEventListener = (type, fn) => { listeners.push({ type, fn }); };
+  sandbox.window.removeEventListener = () => {};
+
+  const ctx = {
+    effect(fn) { return fn(); },
+    on() { return () => {}; },
+    locale: { getSnapshot: () => ({ active: 'en' }), register: () => () => {} },
+    slots: {
+      inject(_target, factory) { return factory(); },
+      register(spec, component) { registeredSlots.push({ spec, component }); return () => {}; },
+    },
+    shortcuts: {
+      register() { throw new Error('Conflicting shortcut defaults'); },
+    },
+    sessions: {},
+    conversation: {},
+  };
+
+  assert.doesNotThrow(() => mod.apply(ctx));
+  assert.equal(registeredSlots.length, 1);
+  assert.ok(sandbox.globalThis.__DSH_OFFICE_ANNOTATE__);
+  assert.ok(listeners.some((l) => l.type === 'keydown'));
 });
