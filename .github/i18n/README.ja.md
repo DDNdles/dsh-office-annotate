@@ -16,42 +16,34 @@
   &nbsp;<strong>DeepSeek Harness</strong>
 </p>
 <p>
-  <a href="../../README.md">绠€浣撲腑鏂?/a> 路
-  <a href="README.en.md">English</a> 路
-  <strong>鏃ユ湰瑾?/strong> 路
-  <a href="README.de.md">Deutsch</a> 路
-  <a href="README.es.md">Espa帽ol</a> 路
-  <a href="README.fr.md">Fran莽ais</a> 路
-  <a href="README.pt.md">Portugu锚s</a> 路
-  <a href="README.ru.md">袪褍褋褋泻懈泄</a>
+  <a href="../../README.md">缁犫偓娴ｆ挷鑵戦弬?/a> 璺?  <a href="README.en.md">English</a> 璺?  <strong>閺冦儲婀扮懢?/strong> 璺?  <a href="README.de.md">Deutsch</a> 璺?  <a href="README.es.md">Espa甯給l</a> 璺?  <a href="README.fr.md">Fran鑾絘is</a> 璺?  <a href="README.pt.md">Portugu閿歴</a> 璺?  <a href="README.ru.md">琚瑜嬭娉绘噲娉?/a>
 </p>
 </div>
 
-**DeepSeek Harness (DSH)** 鍚戙亼銇?**Codex 銈广偪銈ゃ儷 銈儠銈ｃ偣鏂囨浉闋樺煙娉ㄩ噲銉椼儵銈般偆銉?*銇с仚銆傚叕寮忓彸銈点偆銉夈儛銉笺伄銉夈偔銉ャ儭銉炽儓銉椼儸銉撱儱銉硷紙**PDF銉籛ord `.doc`/`.docx`銉籔PT `.ppt`/`.pptx`銉籈xcel `.xlsx`/`.xls`/`.csv`/`.tsv`**锛夈伀闈炰镜瑗层仹閲嶃仾銈娿€乣Ctrl+Shift+X`锛坢acOS 銇?`鈱?鈬?X`锛夈伨銇熴伅涓嬮儴銉曘儹銉笺儐銈ｃ兂銈般償銉亱銈夈儔銉┿儍銈伴伕鎶炪儮銉笺儔銈掗枊濮嬨仹銇嶃伨銇欍€傘儦銉笺偢銈掋伨銇熴亜銇ц鏁伴牁鍩熴伀闈掋亜鐮寸窔鏋犮仺娉ㄩ噲銉斻兂銈掗厤缃仐銆侀珮瑙ｅ儚搴?PNG 鍒囥倞鎶溿亶鐢诲儚銇ㄩ伕鎶炲唴銉嗐偔銈广儓銉汇儦銉笺偢搴ф銈掕嚜鍕曟娊鍑恒仐銇︺€佸叆鍔涙瑒銇搞伄鎸垮叆銇俱仧銇儊銉ｃ儍銉堛伕銇洿鎺ラ€佷俊銈掋儻銉炽偗銉儍銈仹琛屻亪銇俱仚銆?
+**DeepSeek Harness (DSH)** 閸氭垯浜奸妵?**Codex 閵堝箍鍋妶銈冨劮 閵堫亗鍎犻妶锝冨仯閺傚洦娴夐棆妯虹厵濞夈劑鍣查妷妞煎劦閵堣埇鍋嗛妷?*閵囇佷粴閵嗗倸鍙曞蹇撳礁閵堢偣鍋嗛妷澶堝剾閵夌浼勯妷澶堝仈閵夈儯鍎妷鐐藉創閵夋ぜ鍎搁妷鎾卞劚閵夌》绱?*PDF閵夌睕ord `.doc`/`.docx`閵夌睌PT `.ppt`/`.pptx`閵夌眻xcel `.xlsx`/`.xls`/`.csv`/`.tsv`**閿涘浼€闂堢偘闀滅憲灞備还闁插秲浠鹃妶濞库偓涔trl+Shift+X`閿涘潰acOS 閵?`閳?閳?X`閿涘浼ㄩ妵鐔翠紖娑撳鍎撮妷鏇樺劰閵夌鍎愰妶锝冨厒閵堣埇鍎熼妷顐犱罕閵堝鍎旈妷鈹垮剭閵堜即浼曢幎鐐劗閵夌鍎旈妶鎺楁瀶婵浠归妵宥冧绩閵囨瑣鈧倶鍎﹂妷绗哄仮閵堟帇浼ㄩ妵鐔翠簻閵囇嗩槵閺佷即鐗侀崺鐔翠紑闂堟帇浜滈惍瀵哥獢閺嬬姰浠哄▔銊╁櫜閵夋柣鍏傞妶鎺楀帳缂冾喓浠愰妴渚€鐝憴锝呭剼鎼?PNG 閸掑洢鍊為幎婧夸憾閻㈣鍎氶妵銊╀紩閹剁偛鍞撮妷鍡愬仈閵堝箍鍎撻妷姹囧劍閵夌鍋㈡惔褎顬块妶鎺曞殰閸曟洘濞婇崙鎭掍粣閵囷负鈧礁鍙嗛崝娑欑憭閵囨悶浼勯幐鍨弳閵囦勘浠ч妵顖樺剨閵夛絻鍎嶉妷鍫涗紩閵囶喚娲块幒銉┾偓浣蜂繆閵堟帇鍎婚妷鐐藉仐閵夘亗鍎嶉妶顖樹还鐞涘被浜妵淇变粴閵?
 <p align="center">
   <img alt="dsh-office-annotate preview" src="../../docs/preview.svg" width="100%" />
 </p>
 
 <img alt="01" src="../assets/route-01.svg" width="100%" />
 
-## 銈炽偄銈兗銈儐銈儊銉?
-| 銉偆銉ゃ兗 | 銈炽兂銉濄兗銉嶃兂銉?| 褰瑰壊 |
+## 閵堢偨鍋勯妶顫厳閵堫厹鍎愰妶顖樺剨閵?
+| 閵夘兙鍋嗛妷銈冨厳 | 閵堢偨鍏傞妷婵勫厳閵夊秲鍏傞妷?| 瑜扮懓澹?|
 | --- | --- | --- |
-| **闈炰镜瑗层優銈︺兂銉?* | `sidebar.right.tab.document.actions` + `ReactDOM.createPortal` | 鍏紡 PDF / Office / Excel 銉兂銉€銉┿兗銈掍笂鏇搞亶銇涖仛銇儠銉兗銉嗐偅銉炽偘鎿嶄綔銉愩兗銇ㄥ悇銉氥兗銈告敞閲堛儸銈ゃ儰銉笺倰閲嶃伃鍚堛倧銇?|
-| **姝ｈ鍖栥優銉儊銉氥兗銈搁牁鍩?* | `SurfaceOverlay` + `normalizeSelectionRect` | `[0, 1]` 銇瑕忓寲搴ф銇у悇銉氥兗銈搞伀杩藉緭銇椼€併偣銈儹銉笺儷銈勬嫛澶х府灏忋仹銈傜牬绶氭灎銉汇償銉炽兓銈炽儭銉炽儓鍚广亶鍑恒仐銇屻仛銈屻仾銇?|
-| **楂樿В鍍忓害鍒囥倞鎶溿亶锛嗐儐銈偣銉堟娊鍑?* | `captureSurfaceCrop` + `extractTextInSelection` | 銉┿偆銉?`<canvas>` 銇嬨倝鏈€澶?1600px 銇?PNG 鍒囥倞鎶溿亶銈掔敓鎴愩仐銆乣[data-pdf-text]` 銈?Excel 鏁板紡銉愩兗銇嬨倝鏂囧瓧銈掕嚜鍕曞彇寰?|
-| **DSH 銉嶃偆銉嗐偅銉栭€佷俊** | `conversation.createDrafts` + `conversation.sendSession` | 鍏ュ姏娆勩伕銇尶鍏ワ紙鏃㈠瓨涓嬫浉銇嶃倰淇濇寔锛夈亰銈堛伋鐩存帴閫佷俊锛堢敾鍍忛潪瀵惧繙銉儑銉仹銇儐銈偣銉堝骇妯欍伕鑷嫊銉曘偐銉笺儷銉愩儍銈級 |
+| **闂堢偘闀滅憲灞傚劒閵堬负鍏傞妷?* | `sidebar.right.tab.document.actions` + `ReactDOM.createPortal` | 閸忣剙绱?PDF / Office / Excel 閵夘兙鍏傞妷鈧妷鈹垮厳閵堟帊绗傞弴鎼炰憾閵囨稏浠涢妵顐犲劆閵夘厹鍏楅妷鍡愬亝閵夌偨鍋橀幙宥勭稊閵夋劑鍏楅妵銊ユ倗閵夋哎鍏楅妶鍛婃暈闁插牄鍎搁妶銈冨劙閵夌鍊伴柌宥冧純閸氬牄鍊ч妵?|
+| **濮濓綀顩撮崠鏍ュ劒閵夘偁鍎婇妷姘ュ厳閵堟悂鐗侀崺?* | `SurfaceOverlay` + `normalizeSelectionRect` | `[0, 1]` 閵囶喗顒滅憰蹇撳鎼囱勵灴閵囇冩倗閵夋哎鍏楅妶鎼炰紑鏉╄棄绶妵妞尖偓浣靛仯閵堫垬鍎归妷绗哄劮閵堝嫭瀚涙径褏搴滅亸蹇嬩还閵堝倻鐗欢姘亷閵夋眹鍎熼妷鐐藉厯閵堢偨鍎妷鐐藉創閸氬箍浜堕崙鎭掍粣閵囧被浠涢妶灞讳痪閵?|
+| **妤傛袙閸嶅繐瀹抽崚鍥ュ€為幎婧夸憾閿涘棎鍎愰妶顓滃仯閵夊牊濞婇崙?* | `captureSurfaceCrop` + `extractTextInSelection` | 閵夆斂鍋嗛妷?`<canvas>` 閵囧鍊濋張鈧径?1600px 閵?PNG 閸掑洢鍊為幎婧夸憾閵堟帞鏁撻幋鎰╀粣閵嗕梗[data-pdf-text]` 閵?Excel 閺佹澘绱￠妷鎰╁厳閵囧鍊濋弬鍥х摟閵堟帟鍤滈崟鏇炲絿瀵?|
+| **DSH 閵夊秲鍋嗛妷鍡愬亝閵夋牠鈧椒淇?* | `conversation.createDrafts` + `conversation.sendSession` | 閸忋儱濮忓▎鍕╀紩閵囶喗灏堕崗銉礄閺冦垹鐡ㄦ稉瀣祲閵囧秲鍊版穱婵囧瘮閿涘浜伴妶鍫涗紜閻╁瓨甯撮柅浣蜂繆閿涘牏鏁鹃崓蹇涙姜鐎垫儳绻欓妷顫剳閵夘偁浠归妵顖樺剱閵堫厹鍋ｉ妷鍫濋獓濡瑣浼曢懛顏勫珚閵夋洏鍋愰妷绗哄劮閵夋劑鍎嶉妶顖ょ礆 |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
-## 銈ゃ兂銈广儓銉笺儷銇ㄤ娇銇勬柟
-
+## 閵堛們鍏傞妶骞垮創閵夌鍎烽妵銊ゅ▏閵囧嫭鏌?
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
 npm test
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.2.tgz
 ```
 
-1. 鍙炽偟銈ゃ儔銉愩兗銇?PDF銉籛ord銉籔PT銉籈xcel 銉曘偂銈ゃ儷銈掗枊銇嶃伨銇欍€?2. 涓嬮儴銇?**澶夋洿銈掍緷闋?路 Ctrl Shift X**锛堛伨銇熴伅 `Ctrl+Shift+X` / `鈱?鈬?X`锛夈倰銈儶銉冦偗銇椼伨銇欍€?3. 銉氥兗銈镐笂銇с儔銉┿儍銈般仐銇︾瘎鍥层倰鍥层伩銆佸鏇翠緷闋笺倰鍏ュ姏銇椼伨銇欙紙`Enter` 銇т繚瀛樸仐銇﹁鏁拌拷鍔犮€乣Ctrl+Enter` 銇у嵆鏅傞€佷俊锛夈€?4. 銉€銉笺偗銉愩兗銇嬨倝 **鍏ュ姏娆勩伕** 銇俱仧銇?**閫佷俊 (N)** 銈掗伕鎶炪仐銇俱仚銆傝┏绱般伅 [LICENSE](../../LICENSE) 銈掑弬鐓с仐銇︺亸銇犮仌銇勩€?
+1. 閸欑偨鍋熼妶銈冨剶閵夋劑鍏楅妵?PDF閵夌睕ord閵夌睌PT閵夌眻xcel 閵夋洏鍋傞妶銈冨劮閵堟帡鏋婇妵宥冧绩閵囨瑣鈧?2. 娑撳鍎撮妵?**婢跺娲块妶鎺嶇贩闂?璺?Ctrl Shift X**閿涘牄浼ㄩ妵鐔翠紖 `Ctrl+Shift+X` / `閳?閳?X`閿涘鍊伴妶顖樺劧閵夊啨鍋楅妵妞间绩閵囨瑣鈧?3. 閵夋哎鍏楅妶闀愮瑐閵囇佸剶閵夆斂鍎嶉妶鑸粣閵囷妇鐦庨崶灞傚€伴崶灞備缉閵嗕礁顦弴缈犵贩闂嬬鍊伴崗銉ュ閵囨ぜ浼ㄩ妵娆欑礄`Enter` 閵囇傜箽鐎涙ǜ浠愰妵锕侇槵閺佹媽鎷烽崝鐘偓涔trl+Enter` 閵囇冨祮閺呭倿鈧椒淇婇敍澶堚偓?4. 閵夆偓閵夌鍋楅妷鎰╁厳閵囧鍊?**閸忋儱濮忓▎鍕╀紩** 閵囦勘浠ч妵?**闁椒淇?(N)** 閵堟帡浼曢幎鐐粣閵囦勘浠氶妴鍌濃攺缁辫埇浼?[LICENSE](../../LICENSE) 閵堟帒寮悡褋浠愰妵锔轰焊閵囩姰浠岄妵鍕┾偓?

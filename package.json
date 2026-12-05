@@ -1,8 +1,8 @@
 {
   "name": "dsh-office-annotate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
-  "description": "Codex-style visual region selection and change requests for DeepSeek Harness Office and PDF previews",
+  "description": "Visual region selection and change requests for DeepSeek Harness Office and PDF previews",
   "icon": "./icon.svg",
   "type": "module",
   "main": "./index.js",

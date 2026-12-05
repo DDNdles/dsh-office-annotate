@@ -67,7 +67,7 @@
 
 ### 安装插件
 
-可直接从 [Releases](https://github.com/DDNdles/dsh-office-annotate/releases) 下载最新 `dsh-office-annotate-0.1.1.tgz`，或从源码自行打包：
+可直接从 [Releases](https://github.com/DDNdles/dsh-office-annotate/releases) 下载最新 `dsh-office-annotate-0.1.2.tgz`，或从源码自行打包：
 
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
@@ -79,7 +79,7 @@ npm pack --pack-destination ~/.dsh/plugin-cache
 **方式一：CLI / Web profile 安装**
 
 ```bash
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.1.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.2.tgz
 ```
 
 **方式二：Desktop 客户端安装**
@@ -87,7 +87,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.1.tgz
 在客户端 **设置 → 插件 → 从文件安装** 中选择 `.tgz` 包，或在客户端退出后使用内置 CLI 安装并重启：
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-office-annotate-0.1.1.tgz"
+& "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" plugin --profile desktop add "$env:USERPROFILE\.dsh\plugin-cache\dsh-office-annotate-0.1.2.tgz"
 ```
 
 ### 使用流程
@@ -110,7 +110,7 @@ dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.1.tgz
 | **可拖动深色选区条** | 预览区底部（支持拖拽） | 左侧六点把手可自由拖动定位，集成截图开关、`填入输入框`、`发送 (N)` 与 `取消` 控件 |
 | **跨页多选区虚线框与水滴徽章** | 各 PDF / Office 页面及表格层 | 蓝色虚线框 + 右上角水滴形序号徽章 + 折叠评论气泡，缩放与滚动始终精准锚定原位置 |
 | **智能防遮挡输入弹窗** | 选区框上方/下方 | 靠近页顶自动向下翻转、靠左右边界自动对齐，内含选区缩略图与删除按钮，正确拦截 `Esc` 不误关文件树 |
-| **高清局部截图 + 选区文字提取** | 自动后台提取 | Canvas 原生高分裁图（上限 1600px）+ PDF 文本层按行智能重组 + 表格工作表/单元格提取，兼顾多模态与纯文本模型 |
+| **高清局部截图 + 极简批注气泡** | 自动裁图 + 对话消息气泡 | Canvas 原生高分裁图自动保留上下文留白与蓝色选区边框；发出的消息在对话流中折叠为清爽的 `N 条批注` 胶囊，悬停或点击展开完整批注列表与选区缩略图，无图或纯文本模型自动降级附带 `> 引用文本` |
 | **8 门语言与明暗双主题** | 全局自适应 | 完整内置 `zh / en / ja / de / es / fr / pt / ru` 界面文案与提示词模板，自动适配 DSH 亮色/暗色主题 |
 
 <img alt="04" src=".github/assets/route-04.svg" width="100%" />

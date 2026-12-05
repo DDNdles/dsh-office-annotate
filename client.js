@@ -68,6 +68,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': '选区文本',
         'prompt.screenshotRef': '对应截图：附件图 #{index}',
         'prompt.request': '修改/提问要求',
+        'msg.annotationOne': '1 条批注',
+        'msg.annotations': '{count} 条批注',
       },
       en: {
         'pill.ask': 'Ask for changes',
@@ -106,6 +108,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': 'Selected text',
         'prompt.screenshotRef': 'Screenshot: attached image #{index}',
         'prompt.request': 'Request',
+        'msg.annotationOne': '1 annotation',
+        'msg.annotations': '{count} annotations',
       },
       ja: {
         'pill.ask': '変更を依頼',
@@ -144,6 +148,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': '選択テキスト',
         'prompt.screenshotRef': 'スクリーンショット：添付画像 #{index}',
         'prompt.request': '依頼内容',
+        'msg.annotationOne': '1 件の注釈',
+        'msg.annotations': '{count} 件の注釈',
       },
       de: {
         'pill.ask': 'Änderungen anfragen',
@@ -182,6 +188,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': 'Ausgewählter Text',
         'prompt.screenshotRef': 'Screenshot: angehängtes Bild #{index}',
         'prompt.request': 'Anfrage',
+        'msg.annotationOne': '1 Anmerkung',
+        'msg.annotations': '{count} Anmerkungen',
       },
       es: {
         'pill.ask': 'Pedir cambios',
@@ -220,6 +228,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': 'Texto seleccionado',
         'prompt.screenshotRef': 'Captura: imagen adjunta #{index}',
         'prompt.request': 'Solicitud',
+        'msg.annotationOne': '1 anotación',
+        'msg.annotations': '{count} anotaciones',
       },
       fr: {
         'pill.ask': 'Demander des modifications',
@@ -258,6 +268,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': 'Texte sélectionné',
         'prompt.screenshotRef': 'Capture : image jointe #{index}',
         'prompt.request': 'Demande',
+        'msg.annotationOne': '1 annotation',
+        'msg.annotations': '{count} annotations',
       },
       pt: {
         'pill.ask': 'Pedir alterações',
@@ -296,6 +308,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': 'Texto selecionado',
         'prompt.screenshotRef': 'Captura: imagem anexada #{index}',
         'prompt.request': 'Solicitação',
+        'msg.annotationOne': '1 anotação',
+        'msg.annotations': '{count} anotações',
       },
       ru: {
         'pill.ask': 'Запросить правки',
@@ -334,6 +348,8 @@ window.__ModuleLoader__.load({
         'prompt.selectedText': 'Выбранный текст',
         'prompt.screenshotRef': 'Скриншот: вложение #{index}',
         'prompt.request': 'Запрос',
+        'msg.annotationOne': '1 заметка',
+        'msg.annotations': 'Заметок: {count}',
       },
     };
 
@@ -591,6 +607,82 @@ window.__ModuleLoader__.load({
       return blocks.join('\n\n');
     }
 
+    const ANNOTATION_HEADER_RE = /^([^\n<>|"*?]+\.(?:pdf|docx?|pptx?|xlsx?|csv|tsv|png|jpe?g|webp|gif|svg|html?|md|markdown)) · ([^\n]+)$/i;
+
+    function parseAnnotationEntry(block) {
+      if (!block) return null;
+      const lines = block.split('\n');
+      if (lines.length < 2) return null;
+      const m = ANNOTATION_HEADER_RE.exec(lines[0].trim());
+      if (!m) return null;
+      const file = m[1].trim();
+      const location = m[2].trim();
+      let cursor = 1;
+      const quoteLines = [];
+      while (cursor < lines.length && lines[cursor].startsWith('>')) {
+        quoteLines.push(lines[cursor].replace(/^>\s?/, '').trim());
+        cursor += 1;
+      }
+      const comment = lines.slice(cursor).join('\n').trim();
+      if (!comment) return null;
+      return {
+        file,
+        baseName: getFileBasename(file),
+        ext: getFileExtension(file),
+        location,
+        quote: quoteLines.join(' ').trim(),
+        comment,
+      };
+    }
+
+    function matchOfficeAnnotationsUserText(text, from = 0) {
+      if (typeof text !== 'string' || !text || from >= text.length) return undefined;
+      let lineStart = from === 0 ? 0 : text.indexOf('\n', from - 1);
+      if (from > 0 && text[from - 1] === '\n') lineStart = from;
+      else if (from > 0) lineStart = lineStart < 0 ? text.length : lineStart + 1;
+
+      while (lineStart < text.length) {
+        const nextNl = text.indexOf('\n', lineStart);
+        const firstLine = nextNl < 0 ? text.slice(lineStart) : text.slice(lineStart, nextNl);
+        if (ANNOTATION_HEADER_RE.test(firstLine.trim())) {
+          const items = [];
+          let pos = lineStart;
+          let end = lineStart;
+          while (pos < text.length) {
+            const sepIdx = text.indexOf('\n\n', pos);
+            const blockEnd = sepIdx < 0 ? text.length : sepIdx;
+            const entry = parseAnnotationEntry(text.slice(pos, blockEnd));
+            if (!entry) break;
+            items.push(entry);
+            end = blockEnd;
+            if (sepIdx < 0) break;
+            pos = sepIdx + 2;
+            while (pos < text.length && text[pos] === '\n') pos += 1;
+          }
+          if (items.length > 0 && end > lineStart) {
+            const standalone = text.slice(0, lineStart).trim() === '' && text.slice(end).trim() === '';
+            return {
+              id: 'office-annotate',
+              start: lineStart,
+              end,
+              data: { standalone, items },
+            };
+          }
+        }
+        if (nextNl < 0) break;
+        lineStart = nextNl + 1;
+      }
+      return undefined;
+    }
+
+    const OFFICE_ANNOTATE_USER_TEXT_RULE = {
+      id: 'office-annotate',
+      order: 20,
+      match(text, from) {
+        return matchOfficeAnnotationsUserText(text, from);
+      },
+    };
+
     function computePopoverPlacement(rect) {
       const nearTop = rect.y < 0.16;
       const centerX = rect.x + rect.w / 2;
@@ -738,11 +830,19 @@ window.__ModuleLoader__.load({
 
       const scaleX = natW / bounds.width;
       const scaleY = natH / bounds.height;
-      const padCss = 4;
-      const sx = Math.max(0, Math.floor((interLeft - bounds.left - padCss) * scaleX));
-      const sy = Math.max(0, Math.floor((interTop - bounds.top - padCss) * scaleY));
-      const sw = Math.max(1, Math.min(natW - sx, Math.ceil((interRight - interLeft + padCss * 2) * scaleX)));
-      const sh = Math.max(1, Math.min(natH - sy, Math.ceil((interBottom - interTop + padCss * 2) * scaleY)));
+      const padCssX = 14;
+      const padCssY = 26;
+      const rawSelLeft = (interLeft - bounds.left) * scaleX;
+      const rawSelTop = (interTop - bounds.top) * scaleY;
+      const rawSelRight = (interRight - bounds.left) * scaleX;
+      const rawSelBottom = (interBottom - bounds.top) * scaleY;
+
+      const sx = Math.max(0, Math.floor(rawSelLeft - padCssX * scaleX));
+      const sy = Math.max(0, Math.floor(rawSelTop - padCssY * scaleY));
+      const ex = Math.min(natW, Math.ceil(rawSelRight + padCssX * scaleX));
+      const ey = Math.min(natH, Math.ceil(rawSelBottom + padCssY * scaleY));
+      const sw = Math.max(1, ex - sx);
+      const sh = Math.max(1, ey - sy);
 
       const downscale = Math.min(1, MAX_CROP_DIM / Math.max(sw, sh));
       const outW = Math.max(1, Math.round(sw * downscale));
@@ -757,6 +857,24 @@ window.__ModuleLoader__.load({
         g.fillStyle = '#ffffff';
         g.fillRect(0, 0, outW, outH);
         g.drawImage(el, sx, sy, sw, sh, 0, 0, outW, outH);
+
+        // Draw crisp blue selection boundary around the exact marked region inside the context crop
+        const bx = (rawSelLeft - sx) * downscale;
+        const by = (rawSelTop - sy) * downscale;
+        const bw = Math.max(2, (rawSelRight - rawSelLeft) * downscale);
+        const bh = Math.max(2, (rawSelBottom - rawSelTop) * downscale);
+        const lineW = Math.max(2, Math.min(4, Math.round(2 * Math.min(scaleX, scaleY) * downscale)));
+        g.save();
+        g.strokeStyle = '#2563eb';
+        g.lineWidth = lineW;
+        g.strokeRect(
+          Math.max(lineW / 2, bx),
+          Math.max(lineW / 2, by),
+          Math.min(outW - lineW, bw),
+          Math.min(outH - lineW, bh),
+        );
+        g.restore();
+
         const blob = await new Promise((resolve) => out.toBlob(resolve, 'image/png'));
         if (!blob) return null;
         const file = new File([blob], filename, { type: 'image/png' });
@@ -1023,8 +1141,53 @@ window.__ModuleLoader__.load({
     }
 
     /* ------------------------------------------------------------------ */
-    /* Icons (crisp inline SVGs matching Codex screenshots & DSH chrome)  */
+    /* Icons (crisp inline SVGs harmonized with DSH chrome)               */
     /* ------------------------------------------------------------------ */
+
+    function AnnotationBubbleIcon({ size = 15 }) {
+      return h(
+        'svg',
+        {
+          width: size,
+          height: size,
+          viewBox: '0 0 18 18',
+          fill: 'none',
+          stroke: 'currentColor',
+          strokeWidth: '1.5',
+          strokeLinecap: 'round',
+          strokeLinejoin: 'round',
+          'aria-hidden': 'true',
+        },
+        h('path', { d: 'M3.2 4.5A2.3 2.3 0 0 1 5.5 2.2h7a2.3 2.3 0 0 1 2.3 2.3v5.4a2.3 2.3 0 0 1-2.3 2.3H9.3l-2.9 2.4v-2.4H5.5a2.3 2.3 0 0 1-2.3-2.3V4.5Z' }),
+        h('path', { d: 'M6.2 6.2h5.6M6.2 9h3.6' }),
+      );
+    }
+
+    function FileBadgeIcon({ ext }) {
+      const lower = String(ext || '').toLowerCase();
+      let bg = '#475569';
+      let label = 'DOC';
+      if (lower === 'pdf') { bg = '#e53935'; label = 'PDF'; }
+      else if (lower === 'doc' || lower === 'docx') { bg = '#2563eb'; label = 'DOC'; }
+      else if (lower === 'ppt' || lower === 'pptx') { bg = '#ea580c'; label = 'PPT'; }
+      else if (lower === 'xls' || lower === 'xlsx' || lower === 'csv' || lower === 'tsv') { bg = '#16a34a'; label = 'XLS'; }
+      else if (lower) { label = lower.slice(0, 3).toUpperCase(); }
+      return h(
+        'svg',
+        { width: 18, height: 18, viewBox: '0 0 18 18', fill: 'none', 'aria-hidden': 'true', style: { flexShrink: 0 } },
+        h('path', { d: 'M3.5 1.8h7.4L14.5 5.4v10.8a1.2 1.2 0 0 1-1.2 1.2H4.7a1.2 1.2 0 0 1-1.2-1.2V1.8Z', fill: bg }),
+        h('path', { d: 'M10.9 1.8v3.6h3.6', fill: 'rgba(255,255,255,0.28)' }),
+        h('text', {
+          x: 9,
+          y: 13.4,
+          textAnchor: 'middle',
+          fill: '#ffffff',
+          fontSize: '5.6',
+          fontWeight: '700',
+          fontFamily: 'system-ui,-apple-system,sans-serif',
+        }, label),
+      );
+    }
 
     function MarqueeCursorIcon({ size = 16 }) {
       return h(
@@ -1121,7 +1284,7 @@ window.__ModuleLoader__.load({
     }
 
     /* ------------------------------------------------------------------ */
-    /* Scoped CSS matching Codex screenshots & DSH light/dark tokens      */
+    /* Scoped CSS harmonized with DSH light/dark tokens                   */
     /* ------------------------------------------------------------------ */
 
     const CSS_TEXT = `
@@ -1624,6 +1787,168 @@ window.__ModuleLoader__.load({
 [data-theme="dark"] .dsh-oa-pin,
 .dark .dsh-oa-pin {
   border-color: #1f242c;
+}
+
+/* Chat message bubble annotation pill & hover/click popover card */
+[data-message-bubble]:has([data-dsh-oa="msg-pill"][data-standalone="true"]) {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.dsh-oa-msg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.98);
+  color: #111827;
+  font-family: var(--dsw-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  vertical-align: middle;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.dsh-oa-msg-pill:hover,
+.dsh-oa-msg-pill[data-open="true"] {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.22);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+}
+.dsh-oa-msg-pill svg {
+  color: #6b7280;
+  flex-shrink: 0;
+}
+.dsh-oa-msg-card {
+  position: fixed;
+  z-index: 9999;
+  width: min(440px, calc(100vw - 24px));
+  max-height: min(420px, calc(100vh - 32px));
+  overflow-y: auto;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.15), 0 2px 8px rgba(15, 23, 42, 0.06);
+  font-family: var(--dsw-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  color: #111827;
+}
+.dsh-oa-msg-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.dsh-oa-msg-row + .dsh-oa-msg-row {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+.dsh-oa-msg-row-main {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.dsh-oa-msg-row-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.dsh-oa-msg-file {
+  color: #1d6ce0;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dsh-oa-msg-loc {
+  color: #6b7280;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.dsh-oa-msg-quote {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6b7280;
+  border-left: 2px solid #93c5fd;
+  padding-left: 8px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.dsh-oa-msg-comment {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #111827;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dsh-oa-msg-thumb {
+  width: 66px;
+  height: 66px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  object-fit: cover;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .dsh-oa-msg-pill,
+.dark .dsh-oa-msg-pill {
+  background: rgba(38, 40, 46, 0.96);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f3f4f6;
+}
+[data-theme="dark"] .dsh-oa-msg-pill:hover,
+[data-theme="dark"] .dsh-oa-msg-pill[data-open="true"],
+.dark .dsh-oa-msg-pill:hover,
+.dark .dsh-oa-msg-pill[data-open="true"] {
+  background: rgba(46, 49, 56, 0.98);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+[data-theme="dark"] .dsh-oa-msg-pill svg,
+.dark .dsh-oa-msg-pill svg {
+  color: #9ca3af;
+}
+[data-theme="dark"] .dsh-oa-msg-card,
+.dark .dsh-oa-msg-card {
+  background: rgba(30, 32, 38, 0.98);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f3f4f6;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .dsh-oa-msg-row + .dsh-oa-msg-row,
+.dark .dsh-oa-msg-row + .dsh-oa-msg-row {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+[data-theme="dark"] .dsh-oa-msg-file,
+.dark .dsh-oa-msg-file {
+  color: #60a5fa;
+}
+[data-theme="dark"] .dsh-oa-msg-loc,
+[data-theme="dark"] .dsh-oa-msg-quote,
+.dark .dsh-oa-msg-loc,
+.dark .dsh-oa-msg-quote {
+  color: #9ca3af;
+}
+[data-theme="dark"] .dsh-oa-msg-comment,
+.dark .dsh-oa-msg-comment {
+  color: #f3f4f6;
+}
+[data-theme="dark"] .dsh-oa-msg-thumb,
+.dark .dsh-oa-msg-thumb {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 `;
 
@@ -2526,6 +2851,191 @@ window.__ModuleLoader__.load({
     }
 
     /* ------------------------------------------------------------------ */
+    /* Chat message bubble pill & floating detail card                    */
+    /* ------------------------------------------------------------------ */
+
+    function createAnnotationMessageNode(runtime) {
+      return function AnnotationMessageNode({ node, interactive }) {
+        const items = node?.data?.items || [];
+        const standalone = Boolean(node?.data?.standalone);
+        const [lang, setLang] = useState(() => runtime.getLang());
+        const [hoverOpen, setHoverOpen] = useState(false);
+        const [pinned, setPinned] = useState(false);
+        const [cardPos, setCardPos] = useState(null);
+        const [thumbs, setThumbs] = useState([]);
+        const pillRef = useRef(null);
+        const cardRef = useRef(null);
+        const closeTimerRef = useRef(null);
+
+        useEffect(() => runtime.subscribeLang(setLang), []);
+
+        const isOpen = pinned || hoverOpen;
+        const label = items.length === 1
+          ? translate(lang, 'msg.annotationOne')
+          : translate(lang, 'msg.annotations', { count: items.length });
+
+        const syncThumbsAndPos = useCallback(() => {
+          const btn = pillRef.current;
+          if (!btn || typeof window === 'undefined') return;
+          const b = btn.getBoundingClientRect();
+          const cardW = Math.min(440, Math.max(240, window.innerWidth - 24));
+          const left = Math.max(12, Math.min(window.innerWidth - cardW - 12, b.right - cardW));
+          const spaceAbove = b.top - 12;
+          const spaceBelow = window.innerHeight - b.bottom - 12;
+          const placeAbove = spaceAbove >= 160 || spaceAbove >= spaceBelow;
+          setCardPos(
+            placeAbove
+              ? { left, bottom: Math.max(12, window.innerHeight - b.top + 8), top: 'auto' }
+              : { left, top: Math.max(12, b.bottom + 8), bottom: 'auto' },
+          );
+
+          const bubble = btn.closest('[data-message-bubble]');
+          const stack = bubble?.parentElement;
+          const attachRow = stack?.querySelector('[data-message-attachments]');
+          if (attachRow) {
+            const urls = [...attachRow.querySelectorAll('img')]
+              .map((img) => img.currentSrc || img.src || '')
+              .filter(Boolean);
+            setThumbs((prev) => (
+              prev.length === urls.length && prev.every((u, i) => u === urls[i]) ? prev : urls
+            ));
+          }
+        }, []);
+
+        useEffect(() => () => {
+          clearTimeout(closeTimerRef.current);
+        }, []);
+
+        useEffect(() => {
+          if (!isOpen) return undefined;
+          syncThumbsAndPos();
+          const onResizeOrScroll = () => syncThumbsAndPos();
+          const onDocClick = (e) => {
+            if (pillRef.current?.contains(e.target) || cardRef.current?.contains(e.target)) return;
+            setPinned(false);
+            setHoverOpen(false);
+          };
+          const onKeyDown = (e) => {
+            if (e.key === 'Escape') {
+              setPinned(false);
+              setHoverOpen(false);
+            }
+          };
+          window.addEventListener('resize', onResizeOrScroll);
+          window.addEventListener('scroll', onResizeOrScroll, true);
+          document.addEventListener('mousedown', onDocClick, true);
+          window.addEventListener('keydown', onKeyDown, true);
+
+          let observer = null;
+          const stack = pillRef.current?.closest('[data-message-bubble]')?.parentElement;
+          if (stack && typeof MutationObserver === 'function') {
+            observer = new MutationObserver(() => syncThumbsAndPos());
+            observer.observe(stack, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+          }
+          return () => {
+            window.removeEventListener('resize', onResizeOrScroll);
+            window.removeEventListener('scroll', onResizeOrScroll, true);
+            document.removeEventListener('mousedown', onDocClick, true);
+            window.removeEventListener('keydown', onKeyDown, true);
+            observer?.disconnect();
+          };
+        }, [isOpen, syncThumbsAndPos]);
+
+        if (!items.length) return null;
+
+        if (!interactive) {
+          const first = items[0];
+          return h('span', null, `${label} · ${first.baseName}`);
+        }
+
+        const cancelClose = () => {
+          clearTimeout(closeTimerRef.current);
+        };
+        const scheduleClose = () => {
+          clearTimeout(closeTimerRef.current);
+          closeTimerRef.current = setTimeout(() => setHoverOpen(false), 160);
+        };
+
+        return h(
+          Fragment,
+          null,
+          h(
+            'button',
+            {
+              ref: pillRef,
+              type: 'button',
+              className: 'dsh-oa-msg-pill',
+              'data-dsh-oa': 'msg-pill',
+              'data-standalone': standalone ? 'true' : 'false',
+              'data-open': isOpen ? 'true' : 'false',
+              'aria-expanded': isOpen,
+              onMouseEnter: () => {
+                cancelClose();
+                syncThumbsAndPos();
+                setHoverOpen(true);
+              },
+              onMouseLeave: scheduleClose,
+              onClick: (e) => {
+                e.stopPropagation();
+                syncThumbsAndPos();
+                setPinned((prev) => {
+                  const next = !prev;
+                  if (!next) setHoverOpen(false);
+                  return next;
+                });
+              },
+            },
+            h(AnnotationBubbleIcon, { size: 15 }),
+            h('span', null, label),
+          ),
+          isOpen && cardPos && typeof document !== 'undefined' && ReactDOM.createPortal(
+            h(
+              'div',
+              {
+                ref: cardRef,
+                className: 'dsh-oa-msg-card',
+                'data-dsh-oa': 'msg-card',
+                style: {
+                  left: `${cardPos.left}px`,
+                  top: cardPos.top === 'auto' ? 'auto' : `${cardPos.top}px`,
+                  bottom: cardPos.bottom === 'auto' ? 'auto' : `${cardPos.bottom}px`,
+                },
+                onMouseEnter: cancelClose,
+                onMouseLeave: scheduleClose,
+              },
+              items.map((item, idx) => {
+                const thumbSrc = thumbs[idx] || '';
+                return h(
+                  'div',
+                  { key: `${idx}-${item.file}-${item.location}`, className: 'dsh-oa-msg-row' },
+                  h(
+                    'div',
+                    { className: 'dsh-oa-msg-row-main' },
+                    h(
+                      'div',
+                      { className: 'dsh-oa-msg-row-header' },
+                      h(FileBadgeIcon, { ext: item.ext }),
+                      h('span', { className: 'dsh-oa-msg-file', title: item.file }, item.baseName),
+                      item.location && h('span', { className: 'dsh-oa-msg-loc' }, `· ${item.location}`),
+                    ),
+                    item.quote && h('div', { className: 'dsh-oa-msg-quote' }, item.quote),
+                    h('div', { className: 'dsh-oa-msg-comment' }, item.comment),
+                  ),
+                  thumbSrc && h('img', {
+                    className: 'dsh-oa-msg-thumb',
+                    src: thumbSrc,
+                    alt: '',
+                  }),
+                );
+              }),
+            ),
+            document.body,
+          ),
+        );
+      };
+    }
+
+    /* ------------------------------------------------------------------ */
     /* Cordis client plugin entry                                         */
     /* ------------------------------------------------------------------ */
 
@@ -2606,6 +3116,32 @@ window.__ModuleLoader__.load({
         order: -10,
         locale: NS,
       }, ActionComponent));
+
+      const AnnotationMessageNode = createAnnotationMessageNode(runtime);
+      const installMessageRenderer = (scope) => {
+        const uiConv = scope?.uiConversation ?? scope?.get?.('uiConversation');
+        if (typeof uiConv?.userText?.register === 'function') {
+          try {
+            const disposeRule = uiConv.userText.register(OFFICE_ANNOTATE_USER_TEXT_RULE);
+            scope.effect(() => disposeRule, `${PLUGIN_ID}: user-text rule`);
+          } catch {
+            // Non-fatal: plain text still renders cleanly.
+          }
+        }
+        const slots = scope?.slots ?? ctx.slots;
+        if (typeof slots?.inject === 'function' && typeof slots?.register === 'function') {
+          slots.inject('conversation.user.text.node', () => slots.register({
+            name: 'conversation.user.text.node',
+            key: 'office-annotate',
+            priority: 100,
+          }, AnnotationMessageNode));
+        }
+      };
+      if (typeof ctx.inject === 'function') {
+        ctx.inject(['uiConversation'], installMessageRenderer);
+      } else if (ctx.uiConversation || ctx.get?.('uiConversation')) {
+        installMessageRenderer(ctx);
+      }
 
       // Register native shortcut Ctrl+Shift+X / Cmd+Shift+X on supported profiles.
       // Note: DSH's ShortcutRegistry validates all 6 profiles eagerly on register();
@@ -2691,6 +3227,7 @@ window.__ModuleLoader__.load({
           relativizeDocumentPath,
           formatRegionLocation,
           formatAnnotationsPrompt,
+          matchOfficeAnnotationsUserText,
           computePopoverPlacement,
           buildScreenshotFilename,
           deliverAnnotations,
@@ -2723,6 +3260,7 @@ window.__ModuleLoader__.load({
         relativizeDocumentPath,
         formatRegionLocation,
         formatAnnotationsPrompt,
+        matchOfficeAnnotationsUserText,
         computePopoverPlacement,
         buildScreenshotFilename,
         deliverAnnotations,

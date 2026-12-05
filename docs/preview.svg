@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
   <rect width="640" height="300" rx="14" fill="#F5F6FC" />
 
-  <!-- Left card: Official Document Preview with Codex-style region annotations -->
+  <!-- Left card: Official Document Preview with visual region annotations -->
   <rect x="20" y="20" width="276" height="260" rx="12" fill="#FFFFFF" stroke="#E4E8F5" />
   <path d="M20 32C20 25.3726 25.3726 20 32 20H284C290.627 20 296 25.3726 296 32V52H20V32Z" fill="#F8FAFF" />
   <line x1="20" y1="52" x2="296" y2="52" stroke="#E5E9F5" />
@@ -41,7 +41,7 @@
   <path d="M246 159C251.247 159 255.5 163.253 255.5 168.5C255.5 173.747 251.247 178 246 178H239C237.619 178 236.5 176.881 236.5 175.5V168.5C236.5 163.253 240.753 159 246 159Z" fill="url(#oa_en_blue)" stroke="#FFFFFF" stroke-width="1.5" />
   <text x="246" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
 
-  <!-- Bottom Codex-style dark floating selection bar -->
+  <!-- Bottom dark floating selection bar -->
   <rect x="32" y="238" width="252" height="30" rx="10" fill="#1E2025" />
   <g fill="#71717A">
     <circle cx="44" cy="248" r="1.05" /><circle cx="48" cy="248" r="1.05" />

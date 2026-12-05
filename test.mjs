@@ -93,12 +93,17 @@ test('manifest, cordis patch, icon, and all 8 locale files are valid', () => {
   const icon = fs.readFileSync(path.join(__dirname, 'icon.svg'), 'utf8');
   assert.match(icon, /<svg\b/);
 
+  assert.ok(!(pkg.description || '').toLowerCase().includes('codex'), 'package.json description must not mention codex');
+
   const langs = ['zh', 'en', 'ja', 'de', 'es', 'fr', 'pt', 'ru'];
   for (const lang of langs) {
     const data = JSON.parse(fs.readFileSync(path.join(__dirname, 'locale', `${lang}.json`), 'utf8'));
     assert.ok(data.meta?.title?.length > 0, `${lang}.json missing meta.title`);
     assert.ok(data.meta?.description?.length > 0, `${lang}.json missing meta.description`);
+    assert.ok(!data.meta.description.toLowerCase().includes('codex'), `${lang}.json description must not mention codex`);
     assert.ok(data.meta?.detail?.startsWith('docs/DETAIL'), `${lang}.json missing meta.detail`);
+    const detailText = fs.readFileSync(path.join(__dirname, data.meta.detail), 'utf8');
+    assert.ok(!detailText.toLowerCase().includes('codex'), `${data.meta.detail} must not mention codex`);
   }
 
   const { mod } = loadClientPlugin();
@@ -570,4 +575,91 @@ test('apply(ctx) survives shortcut registration failure and satisfies DSH 6-prof
   assert.equal(registeredSlots.length, 1);
   assert.ok(sandbox.globalThis.__DSH_OFFICE_ANNOTATE__);
   assert.ok(listeners.some((l) => l.type === 'keydown'));
+});
+
+test('matchOfficeAnnotationsUserText parses standalone and inline annotation blocks cleanly', () => {
+  const { mod } = loadClientPlugin();
+  const { matchOfficeAnnotationsUserText } = mod._internal;
+
+  const standaloneText = '测试文档_test.pdf · 第 2 页\n111\n\n测试文档_test.pdf · 第 1 页\n222';
+  const m1 = plain(matchOfficeAnnotationsUserText(standaloneText, 0));
+  assert.equal(m1.id, 'office-annotate');
+  assert.equal(m1.start, 0);
+  assert.equal(m1.end, standaloneText.length);
+  assert.equal(m1.data.standalone, true);
+  assert.equal(m1.data.items.length, 2);
+  assert.equal(m1.data.items[0].baseName, '测试文档_test.pdf');
+  assert.equal(m1.data.items[0].ext, 'pdf');
+  assert.equal(m1.data.items[0].location, '第 2 页');
+  assert.equal(m1.data.items[0].comment, '111');
+  assert.equal(m1.data.items[1].comment, '222');
+
+  const mixedText = '请帮我修改以下位置：\n\ndocs/report.docx · Page 4\n> R² = 0.999873\n补全误差分析';
+  const m2 = plain(matchOfficeAnnotationsUserText(mixedText, 0));
+  assert.equal(m2.data.standalone, false);
+  assert.equal(m2.data.items.length, 1);
+  assert.equal(m2.data.items[0].baseName, 'report.docx');
+  assert.equal(m2.data.items[0].quote, 'R² = 0.999873');
+  assert.equal(m2.data.items[0].comment, '补全误差分析');
+
+  assert.equal(matchOfficeAnnotationsUserText('普通的对话消息，不是文档批注', 0), undefined);
+});
+
+test('apply(ctx) registers uiConversation user-text rule and node renderer when available', () => {
+  const { mod } = loadClientPlugin();
+  const registeredRules = [];
+  const registeredSlots = [];
+  const disposers = [];
+
+  const scope = {
+    effect(fn) {
+      const d = fn();
+      if (typeof d === 'function') disposers.push(d);
+    },
+    uiConversation: {
+      userText: {
+        register(rule) {
+          registeredRules.push(rule);
+          return () => { registeredRules.length = 0; };
+        },
+      },
+    },
+    slots: {
+      inject(_target, factory) {
+        const d = factory();
+        if (typeof d === 'function') disposers.push(d);
+      },
+      register(spec, comp) {
+        registeredSlots.push({ spec, comp });
+        return () => {
+          const i = registeredSlots.findIndex((x) => x.spec === spec);
+          if (i >= 0) registeredSlots.splice(i, 1);
+        };
+      },
+    },
+  };
+
+  const ctx = {
+    effect(fn) {
+      const d = fn();
+      if (typeof d === 'function') disposers.push(d);
+    },
+    on() { return () => {}; },
+    inject(deps, cb) {
+      if (deps.includes('uiConversation')) cb(scope);
+    },
+    locale: { getSnapshot: () => ({ active: 'zh' }), register: () => () => {} },
+    slots: scope.slots,
+    sessions: {},
+    conversation: {},
+  };
+
+  mod.apply(ctx);
+  assert.equal(registeredRules.length, 1);
+  assert.equal(registeredRules[0].id, 'office-annotate');
+  assert.ok(registeredSlots.some((s) => s.spec.name === 'conversation.user.text.node' && s.spec.key === 'office-annotate'));
+
+  for (const d of disposers.reverse()) d();
+  assert.equal(registeredRules.length, 0);
+  assert.equal(registeredSlots.length, 0);
 });
