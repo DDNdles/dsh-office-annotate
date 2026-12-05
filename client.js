@@ -839,22 +839,9 @@ window.__ModuleLoader__.load({
 
     function isZoomControlsVisible(previewRoot) {
       if (!previewRoot) return false;
-      if (previewRoot.querySelector('[data-document-zoom-controls][data-document-zoom-visible]')) {
-        return true;
-      }
-      const frame = previewRoot.querySelector('[data-document-zoom-frame]');
-      if (!frame) return false;
-      for (const child of frame.children) {
-        if (
-          child.hasAttribute('data-document-zoom-scrollport')
-          || child.hasAttribute('data-document-zoom-reveal-zone')
-          || child.hasAttribute('data-dsh-oa')
-        ) continue;
-        if (child.hasAttribute('data-document-zoom-visible')) return true;
-        const style = window.getComputedStyle?.(child);
-        if (style && style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0.15) {
-          return true;
-        }
+      const controls = previewRoot.querySelector('[data-document-zoom-controls]');
+      if (controls) {
+        return controls.hasAttribute('data-document-zoom-visible');
       }
       return false;
     }
@@ -1208,13 +1195,13 @@ window.__ModuleLoader__.load({
   gap: 8px;
   max-width: calc(100% - 24px);
   pointer-events: none;
-  transition: bottom 160ms ease 160ms, opacity 140ms ease;
+  transition: bottom 160ms cubic-bezier(0.4, 0, 1, 1), opacity 160ms ease-in;
   font-family: var(--dsw-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
 }
 .dsh-oa-dock[data-zoom-shift="true"],
 [data-textpreview-content]:has([data-document-zoom-controls][data-document-zoom-visible]) .dsh-oa-dock:not([data-custom-pos="true"]) {
   bottom: 72px;
-  transition: bottom 140ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, opacity 140ms ease;
+  transition: bottom 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease-out;
 }
 [data-textpreview-content]:has([data-document-zoom-controls] [aria-expanded="true"]) .dsh-oa-dock:not([data-custom-pos="true"]) {
   opacity: 0;
