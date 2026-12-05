@@ -16,18 +16,18 @@
   &nbsp;<strong>DeepSeek Harness</strong>
 </p>
 <p>
-  <a href="../../README.md">简体中文</a> ·
-  <a href="README.en.md">English</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.es.md">Español</a> ·
-  <strong>Français</strong> ·
-  <a href="README.pt.md">Português</a> ·
-  <a href="README.ru.md">Русский</a>
+  <a href="../../README.md">绠€浣撲腑鏂?/a> 路
+  <a href="README.en.md">English</a> 路
+  <a href="README.ja.md">鏃ユ湰瑾?/a> 路
+  <a href="README.de.md">Deutsch</a> 路
+  <a href="README.es.md">Espa帽ol</a> 路
+  <strong>Fran莽ais</strong> 路
+  <a href="README.pt.md">Portugu锚s</a> 路
+  <a href="README.ru.md">袪褍褋褋泻懈泄</a>
 </p>
 </div>
 
-Un plugin d’**annotation visuelle par zone et de demande de modifications façon Codex** pour **DeepSeek Harness (DSH)**. Superposé sans intrusion à l’aperçu officiel des documents **PDF, Word (`.doc`/`.docx`), PowerPoint (`.ppt`/`.pptx`) et Excel (`.xlsx`/`.xls`/`.csv`/`.tsv`)**, il permet d’activer le mode sélection (`Ctrl+Shift+X` / `⌘+⇧+X`), d’encadrer une ou plusieurs zones sur plusieurs pages, de capturer automatiquement des extraits PNG haute résolution et le texte contenu, puis d’insérer dans le champ de saisie ou d’envoyer directement dans la conversation.
+Un plugin d鈥?*annotation visuelle par zone et de demande de modifications fa莽on Codex** pour **DeepSeek Harness (DSH)**. Superpos茅 sans intrusion 脿 l鈥檃per莽u officiel des documents **PDF, Word (`.doc`/`.docx`), PowerPoint (`.ppt`/`.pptx`) et Excel (`.xlsx`/`.xls`/`.csv`/`.tsv`)**, il permet d鈥檃ctiver le mode s茅lection (`Ctrl+Shift+X` / `鈱?鈬?X`), d鈥檈ncadrer une ou plusieurs zones sur plusieurs pages, de capturer automatiquement des extraits PNG haute r茅solution et le texte contenu, puis d鈥檌ns茅rer dans le champ de saisie ou d鈥檈nvoyer directement dans la conversation.
 
 <p align="center">
   <img alt="dsh-office-annotate preview" src="../../docs/preview.svg" width="100%" />
@@ -37,12 +37,12 @@ Un plugin d’**annotation visuelle par zone et de demande de modifications faç
 
 ## Architecture
 
-| Couche | Composants | Rôle |
+| Couche | Composants | R么le |
 | --- | --- | --- |
-| **Intégration non intrusive** | `sidebar.right.tab.document.actions` + `ReactDOM.createPortal` | S’attache aux aperçus officiels PDF / Office / Excel sans remplacer les moteurs de rendu et évite la barre de zoom |
-| **Zones multi-pages normalisées** | `SurfaceOverlay` + `normalizeSelectionRect` | Coordonnées `[0, 1]` par page garantissant l’ancrage exact des cadres bleus, épingles et bulles au défilement comme au zoom |
-| **Capture HD & extraction** | `captureSurfaceCrop` + `extractTextInSelection` | Découpe PNG haute définition depuis le `<canvas>` et lecture du texte depuis `[data-pdf-text]` ou la feuille Excel active |
-| **Envoi natif DSH** | `conversation.createDrafts` + `conversation.sendSession` | Insertion dans le compositeur ou envoi direct avec repli automatique en texte structuré si le modèle refuse les images |
+| **Int茅gration non intrusive** | `sidebar.right.tab.document.actions` + `ReactDOM.createPortal` | S鈥檃ttache aux aper莽us officiels PDF / Office / Excel sans remplacer les moteurs de rendu et 茅vite la barre de zoom |
+| **Zones multi-pages normalis茅es** | `SurfaceOverlay` + `normalizeSelectionRect` | Coordonn茅es `[0, 1]` par page garantissant l鈥檃ncrage exact des cadres bleus, 茅pingles et bulles au d茅filement comme au zoom |
+| **Capture HD & extraction** | `captureSurfaceCrop` + `extractTextInSelection` | D茅coupe PNG haute d茅finition depuis le `<canvas>` et lecture du texte depuis `[data-pdf-text]` ou la feuille Excel active |
+| **Envoi natif DSH** | `conversation.createDrafts` + `conversation.sendSession` | Insertion dans le compositeur ou envoi direct avec repli automatique en texte structur茅 si le mod猫le refuse les images |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
@@ -53,7 +53,7 @@ git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
 npm test
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.1.tgz
 ```
 
-Ouvrez un document PDF ou Office dans le panneau droit, cliquez sur **Demander des modifications** (`Ctrl+Shift+X` / `⌘+⇧+X`), tracez vos zones (`Entrée` pour enregistrer, `Ctrl+Entrée` pour envoyer immédiatement) puis choisissez **Insérer** ou **Envoyer (N)**. Licence : [MIT](../../LICENSE).
+Ouvrez un document PDF ou Office dans le panneau droit, cliquez sur **Demander des modifications** (`Ctrl+Shift+X` / `鈱?鈬?X`), tracez vos zones (`Entr茅e` pour enregistrer, `Ctrl+Entr茅e` pour envoyer imm茅diatement) puis choisissez **Ins茅rer** ou **Envoyer (N)**. Licence : [MIT](../../LICENSE).

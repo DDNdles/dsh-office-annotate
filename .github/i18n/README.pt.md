@@ -16,18 +16,18 @@
   &nbsp;<strong>DeepSeek Harness</strong>
 </p>
 <p>
-  <a href="../../README.md">简体中文</a> ·
-  <a href="README.en.md">English</a> ·
-  <a href="README.ja.md">日本語</a> ·
-  <a href="README.de.md">Deutsch</a> ·
-  <a href="README.es.md">Español</a> ·
-  <a href="README.fr.md">Français</a> ·
-  <strong>Português</strong> ·
-  <a href="README.ru.md">Русский</a>
+  <a href="../../README.md">绠€浣撲腑鏂?/a> 路
+  <a href="README.en.md">English</a> 路
+  <a href="README.ja.md">鏃ユ湰瑾?/a> 路
+  <a href="README.de.md">Deutsch</a> 路
+  <a href="README.es.md">Espa帽ol</a> 路
+  <a href="README.fr.md">Fran莽ais</a> 路
+  <strong>Portugu锚s</strong> 路
+  <a href="README.ru.md">袪褍褋褋泻懈泄</a>
 </p>
 </div>
 
-Um plugin de **anotação visual por região e pedidos de alteração no estilo Codex** para o **DeepSeek Harness (DSH)**. Integrado de forma não invasiva sobre o visualizador oficial de **PDF, Word (`.doc`/`.docx`), PowerPoint (`.ppt`/`.pptx`) e Excel (`.xlsx`/`.xls`/`.csv`/`.tsv`)**, permite acionar o modo de seleção (`Ctrl+Shift+X` / `⌘+⇧+X`), marcar múltiplas regiões entre páginas, capturar recortes PNG em alta resolução junto com o texto extraído e preencher o compositor ou enviar diretamente para a conversa.
+Um plugin de **anota莽茫o visual por regi茫o e pedidos de altera莽茫o no estilo Codex** para o **DeepSeek Harness (DSH)**. Integrado de forma n茫o invasiva sobre o visualizador oficial de **PDF, Word (`.doc`/`.docx`), PowerPoint (`.ppt`/`.pptx`) e Excel (`.xlsx`/`.xls`/`.csv`/`.tsv`)**, permite acionar o modo de sele莽茫o (`Ctrl+Shift+X` / `鈱?鈬?X`), marcar m煤ltiplas regi玫es entre p谩ginas, capturar recortes PNG em alta resolu莽茫o junto com o texto extra铆do e preencher o compositor ou enviar diretamente para a conversa.
 
 <p align="center">
   <img alt="dsh-office-annotate preview" src="../../docs/preview.svg" width="100%" />
@@ -39,21 +39,21 @@ Um plugin de **anotação visual por região e pedidos de alteração no estilo 
 
 | Camada | Componentes | Responsabilidades |
 | --- | --- | --- |
-| **Montagem não invasiva** | `sidebar.right.tab.document.actions` + `ReactDOM.createPortal` | Atua sobre os renderizadores oficiais de PDF, Office e Excel sem substituí-los e evita sobrepor os controles de zoom |
-| **Camada multi-página** | `SurfaceOverlay` + `normalizeSelectionRect` | Coordenadas normalizadas `[0, 1]` que mantêm caixas tracejadas, pinos e chips alinhados durante rolagem e zoom |
-| **Recorte HD e texto** | `captureSurfaceCrop` + `extractTextInSelection` | Recorta PNG em alta resolução do `<canvas>` e extrai texto de `[data-pdf-text]` ou da planilha/célula ativa no Excel |
-| **Entrega nativa no DSH** | `conversation.createDrafts` + `conversation.sendSession` | Preenche o compositor ou envia diretamente com fallback automático para texto estruturado caso o modelo recuse imagens |
+| **Montagem n茫o invasiva** | `sidebar.right.tab.document.actions` + `ReactDOM.createPortal` | Atua sobre os renderizadores oficiais de PDF, Office e Excel sem substitu铆-los e evita sobrepor os controles de zoom |
+| **Camada multi-p谩gina** | `SurfaceOverlay` + `normalizeSelectionRect` | Coordenadas normalizadas `[0, 1]` que mant锚m caixas tracejadas, pinos e chips alinhados durante rolagem e zoom |
+| **Recorte HD e texto** | `captureSurfaceCrop` + `extractTextInSelection` | Recorta PNG em alta resolu莽茫o do `<canvas>` e extrai texto de `[data-pdf-text]` ou da planilha/c茅lula ativa no Excel |
+| **Entrega nativa no DSH** | `conversation.createDrafts` + `conversation.sendSession` | Preenche o compositor ou envia diretamente com fallback autom谩tico para texto estruturado caso o modelo recuse imagens |
 
 <img alt="02" src="../assets/route-02.svg" width="100%" />
 
-## Instalação e uso
+## Instala莽茫o e uso
 
 ```bash
 git clone https://github.com/DDNdles/dsh-office-annotate.git
 cd dsh-office-annotate
 npm test
 npm pack --pack-destination ~/.dsh/plugin-cache
-dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.0.tgz
+dsh plugin --profile web add ~/.dsh/plugin-cache/dsh-office-annotate-0.1.1.tgz
 ```
 
-Abra um arquivo Office ou PDF na barra lateral direita, clique em **Pedir alterações** (`Ctrl+Shift+X` / `⌘+⇧+X`), arraste uma ou mais áreas (`Enter` para salvar, `Ctrl+Enter` para enviar na hora) e escolha **No campo** ou **Enviar (N)**. Licença: [MIT](../../LICENSE).
+Abra um arquivo Office ou PDF na barra lateral direita, clique em **Pedir altera莽玫es** (`Ctrl+Shift+X` / `鈱?鈬?X`), arraste uma ou mais 谩reas (`Enter` para salvar, `Ctrl+Enter` para enviar na hora) e escolha **No campo** ou **Enviar (N)**. Licen莽a: [MIT](../../LICENSE).
