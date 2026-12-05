@@ -839,6 +839,9 @@ window.__ModuleLoader__.load({
 
     function isZoomControlsVisible(previewRoot) {
       if (!previewRoot) return false;
+      if (previewRoot.querySelector('[data-document-zoom-controls][data-document-zoom-visible]')) {
+        return true;
+      }
       const frame = previewRoot.querySelector('[data-document-zoom-frame]');
       if (!frame) return false;
       for (const child of frame.children) {
@@ -847,6 +850,7 @@ window.__ModuleLoader__.load({
           || child.hasAttribute('data-document-zoom-reveal-zone')
           || child.hasAttribute('data-dsh-oa')
         ) continue;
+        if (child.hasAttribute('data-document-zoom-visible')) return true;
         const style = window.getComputedStyle?.(child);
         if (style && style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0.15) {
           return true;
@@ -1204,11 +1208,17 @@ window.__ModuleLoader__.load({
   gap: 8px;
   max-width: calc(100% - 24px);
   pointer-events: none;
-  transition: bottom 160ms ease;
+  transition: bottom 160ms ease 160ms, opacity 140ms ease;
   font-family: var(--dsw-font, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
 }
-.dsh-oa-dock[data-zoom-shift="true"] {
-  bottom: 66px;
+.dsh-oa-dock[data-zoom-shift="true"],
+[data-textpreview-content]:has([data-document-zoom-controls][data-document-zoom-visible]) .dsh-oa-dock:not([data-custom-pos="true"]) {
+  bottom: 72px;
+  transition: bottom 140ms cubic-bezier(0.22, 1, 0.36, 1) 0ms, opacity 140ms ease;
+}
+[data-textpreview-content]:has([data-document-zoom-controls] [aria-expanded="true"]) .dsh-oa-dock:not([data-custom-pos="true"]) {
+  opacity: 0;
+  pointer-events: none;
 }
 .dsh-oa-dock[data-custom-pos="true"] {
   transition: none;
@@ -2255,7 +2265,15 @@ window.__ModuleLoader__.load({
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ['data-textpreview-state', 'data-document-preview', 'hidden', 'style', 'class'],
+            attributeFilter: [
+              'data-textpreview-state',
+              'data-document-preview',
+              'data-document-zoom-visible',
+              'aria-expanded',
+              'hidden',
+              'style',
+              'class',
+            ],
           });
           return () => {
             if (raf) cancelAnimationFrame(raf);
