@@ -1,144 +1,113 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="410" viewBox="0 0 880 410" fill="none">
-  <defs>
-    <filter id="sh-card" x="-8%" y="-8%" width="116%" height="122%">
-      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.08" />
-    </filter>
-    <filter id="sh-pop" x="-12%" y="-18%" width="124%" height="148%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.16" />
-    </filter>
-    <filter id="sh-bar" x="-8%" y="-24%" width="116%" height="168%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000000" flood-opacity="0.28" />
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" fill="none">
+  <rect width="640" height="300" rx="14" fill="#F5F6FC" />
 
-  <rect width="880" height="410" rx="16" fill="#F4F6FB" />
+  <!-- Left card: Official Document Preview with Codex-style region annotations -->
+  <rect x="20" y="20" width="276" height="260" rx="12" fill="#FFFFFF" stroke="#E4E8F5" />
+  <path d="M20 32C20 25.3726 25.3726 20 32 20H284C290.627 20 296 25.3726 296 32V52H20V32Z" fill="#F8FAFF" />
+  <line x1="20" y1="52" x2="296" y2="52" stroke="#E5E9F5" />
+  <rect x="32" y="26" width="112" height="20" rx="6" fill="#FFFFFF" stroke="#E2E8F8" />
+  <circle cx="44" cy="36" r="4" fill="url(#oa_en_blue)" />
+  <text x="54" y="40" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="10.5" font-weight="600" fill="#0F172A">report.docx</text>
+  <rect x="224" y="28" width="60" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="254" y="39" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8">Preview</text>
 
-  <!-- Left Pane: DSH Chat Composer receiving annotated regions -->
-  <rect x="20" y="20" width="328" height="370" rx="12" fill="#FFFFFF" stroke="#E2E8F5" filter="url(#sh-card)" />
-  <path d="M20 32C20 25.3726 25.3726 20 32 20H336C342.627 20 348 25.3726 348 32V52H20V32Z" fill="#F8FAFF" />
-  <line x1="20" y1="52" x2="348" y2="52" stroke="#E6ECF8" />
-  <circle cx="38" cy="36" r="4" fill="#007AFF" />
-  <text x="50" y="40" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11.5" font-weight="600" fill="#1E293B">DSH Conversation · Fill or Direct Send</text>
+  <!-- Document page surface -->
+  <rect x="32" y="62" width="252" height="166" rx="9" fill="#FAFBFD" stroke="#E5E9F5" />
+  <rect x="44" y="72" width="92" height="7" rx="3.5" fill="#CBD5F5" />
 
-  <!-- Idle pill preview -->
-  <rect x="34" y="64" width="300" height="58" rx="10" fill="#F8FAFC" stroke="#E5E9F5" />
-  <text x="46" y="81" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" font-weight="600" fill="#64748B">Idle floating trigger (PDF / Word / PPT / Excel)</text>
-  <rect x="66" y="89" width="236" height="26" rx="13" fill="#FFFFFF" stroke="#CBD5E1" />
-  <g transform="translate(79,95)" stroke="#111827" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M1 4V2.5A1.5 1.5 0 0 1 2.5 1H4M7 1h1.5M11 1h.5A1.5 1.5 0 0 1 13 2.5V4M1 7v1.5M1 11v.5A1.5 1.5 0 0 0 2.5 13H4" />
-    <path d="M7.5 7.5L13 9.5L10.7 10.3L9.9 12.6L7.5 7.5Z" />
+  <!-- Region #1: Chart skeleton + blue dashed marquee + saved comment chip + teardrop pin -->
+  <g stroke="#E2E8F0" stroke-width="0.9">
+    <line x1="50" y1="101" x2="188" y2="101" />
+    <line x1="50" y1="115" x2="188" y2="115" />
+    <line x1="50" y1="129" x2="188" y2="129" />
   </g>
-  <text x="98" y="106" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#111827">Ask for changes</text>
-  <rect x="208" y="93" width="84" height="18" rx="9" fill="#F1F5F9" />
-  <text x="250" y="105.5" text-anchor="middle" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="600" fill="#475569">Ctrl Shift X</text>
+  <path d="M54 127L88 117L124 106L158 97L184 91" stroke="url(#oa_en_teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M54 125L184 92" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 2.5" />
+  <rect x="42" y="85" width="154" height="51" rx="6" fill="#EFF6FF" fill-opacity="0.5" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 3" />
+  <rect x="204" y="99" width="72" height="22" rx="11" fill="#FFFFFF" stroke="#CBD5E1" />
+  <text x="240" y="113.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="9.5" font-weight="500" fill="#1E293B">Fix legend</text>
+  <path d="M196 76C201.247 76 205.5 80.2533 205.5 85.5C205.5 90.7467 201.247 95 196 95H189C187.619 95 186.5 93.8807 186.5 92.5V85.5C186.5 80.2533 190.753 76 196 76Z" fill="url(#oa_en_blue)" stroke="#FFFFFF" stroke-width="1.5" />
+  <text x="196" y="89" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">1</text>
 
-  <!-- Composer card with attached cropped PNG thumbnails + structured prompt -->
-  <rect x="34" y="134" width="300" height="242" rx="11" fill="#FAFCFF" stroke="#BFDBFE" stroke-width="1.2" />
-  <text x="46" y="153" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">Auto HD region crops + page coordinates + text</text>
+  <!-- Region #2: Text skeleton + blue dashed marquee + active white input popover + teardrop pin -->
+  <rect x="52" y="179" width="174" height="6.5" rx="3.25" fill="#64748B" fill-opacity="0.48" />
+  <rect x="52" y="192" width="154" height="6.5" rx="3.25" fill="#64748B" fill-opacity="0.38" />
+  <rect x="52" y="205" width="114" height="6.5" rx="3.25" fill="#64748B" fill-opacity="0.3" />
+  <rect x="42" y="168" width="204" height="50" rx="6" fill="#EFF6FF" fill-opacity="0.5" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 3" />
+  <rect x="48" y="145" width="180" height="24" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.2" />
+  <text x="61" y="160.5" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#1E293B">Add error analysis</text>
+  <circle cx="215" cy="157" r="8" fill="#2563EB" />
+  <path d="M211.8 157.2L214.1 159.5L218.4 154.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M246 159C251.247 159 255.5 163.253 255.5 168.5C255.5 173.747 251.247 178 246 178H239C237.619 178 236.5 176.881 236.5 175.5V168.5C236.5 163.253 240.753 159 246 159Z" fill="url(#oa_en_blue)" stroke="#FFFFFF" stroke-width="1.5" />
+  <text x="246" y="172" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">2</text>
 
-  <!-- Attachment thumbnail #1 -->
-  <rect x="46" y="162" width="130" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
-  <rect x="52" y="168" width="42" height="32" rx="4" fill="#EFF6FF" stroke="#93C5FD" />
-  <path d="M56 194 L66 187 L76 181 L89 173" stroke="#0F766E" stroke-width="1.6" fill="none" />
-  <line x1="56" y1="194" x2="89" y2="173" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2" />
-  <text x="100" y="181" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600" fill="#1E293B">p4-mark1.png</text>
-  <text x="100" y="194" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8.5" fill="#64748B">Page 4 · Chart</text>
-
-  <!-- Attachment thumbnail #2 -->
-  <rect x="184" y="162" width="138" height="44" rx="7" fill="#FFFFFF" stroke="#CBD5E1" />
-  <rect x="190" y="168" width="42" height="32" rx="4" fill="#F8FAFC" stroke="#93C5FD" />
-  <line x1="195" y1="176" x2="227" y2="176" stroke="#334155" stroke-width="2" />
-  <line x1="195" y1="184" x2="223" y2="184" stroke="#475569" stroke-width="2" />
-  <line x1="195" y1="192" x2="217" y2="192" stroke="#64748B" stroke-width="2" />
-  <text x="238" y="181" font-family="ui-monospace,Consolas,monospace" font-size="9" font-weight="600" fill="#1E293B">p4-mark2.png</text>
-  <text x="238" y="194" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8.5" fill="#64748B">Page 4 · Text</text>
-
-  <!-- Structured Markdown prompt preview -->
-  <rect x="46" y="216" width="276" height="122" rx="8" fill="#FFFFFF" stroke="#E2E8F0" />
-  <text x="56" y="233" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.5" font-weight="600" fill="#1E293B">Please address 2 annotated regions in [report.docx]:</text>
-  <text x="56" y="250" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" font-weight="600" fill="#007AFF">1. Page 4 (x 14%–86%, y 11%–45%) · Image #1</text>
-  <text x="64" y="264" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="#334155">Request: Use 11pt legend and avoid equation overlap</text>
-  <text x="56" y="284" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" font-weight="600" fill="#007AFF">2. Page 4 (x 14%–88%, y 58%–80%) · Image #2</text>
-  <text x="64" y="298" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8.5" fill="#64748B">&gt; Linear fit achieves R² ≥ 0.999999534 across…</text>
-  <text x="64" y="313" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="#334155">Request: Add instrument precision uncertainty note</text>
-  <rect x="56" y="322" width="114" height="11" rx="5.5" fill="#EFF6FF" />
-  <text x="62" y="330.5" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="8" font-weight="600" fill="#1D4ED8">Auto text fallback supported</text>
-
-  <!-- Composer send row -->
-  <rect x="234" y="345" width="88" height="23" rx="11.5" fill="#007AFF" />
-  <text x="278" y="360" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" font-weight="600" fill="#FFFFFF">Send to Agent</text>
-  <text x="48" y="360" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.5" fill="#64748B">Ctrl+Enter to send immediately</text>
-
-  <!-- Right Pane: Official DSH Sidebar Document Preview -->
-  <rect x="364" y="20" width="496" height="370" rx="12" fill="#ECEFF5" stroke="#CBD5E1" filter="url(#sh-card)" />
-  <path d="M364 32C364 25.3726 369.373 20 376 20H848C854.627 20 860 25.3726 860 32V52H364V32Z" fill="#FFFFFF" />
-  <line x1="364" y1="52" x2="860" y2="52" stroke="#E2E8F0" />
-  <rect x="378" y="29" width="14" height="15" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.2" />
-  <text x="400" y="40" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="600" fill="#1E293B">docs/report.docx</text>
-  <text x="530" y="40" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="#64748B">Page 4 · LibreOffice → PDF Preview</text>
-  <rect x="774" y="25" width="42" height="22" rx="6" fill="#E0EEFF" />
-  <g transform="translate(781,29)" stroke="#007AFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M1 4V2.5A1.5 1.5 0 0 1 2.5 1H4M11 1h.5A1.5 1.5 0 0 1 13 2.5V4M1 11v.5A1.5 1.5 0 0 0 2.5 13H4" />
-    <path d="M7.5 7.5L13 9.5L10.7 10.3L9.9 12.6L7.5 7.5Z" />
-  </g>
-  <circle cx="806" cy="36" r="7" fill="#007AFF" />
-  <text x="806" y="39.5" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">2</text>
-  <rect x="822" y="25" width="26" height="22" rx="6" fill="#F1F5F9" />
-  <path d="M831 39L839 31M834 31H839V36" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-
-  <!-- Rendered Document Page -->
-  <rect x="394" y="64" width="436" height="278" rx="4" fill="#FFFFFF" stroke="#DCE2EE" />
-  <rect x="444" y="84" width="332" height="106" fill="#FAFBFC" stroke="#CBD5E1" stroke-width="1" />
-  <g stroke="#E2E8F0" stroke-width="0.8">
-    <line x1="444" y1="110" x2="776" y2="110" />
-    <line x1="444" y1="136" x2="776" y2="136" />
-    <line x1="444" y1="162" x2="776" y2="162" />
-    <line x1="510" y1="84" x2="510" y2="190" />
-    <line x1="576" y1="84" x2="576" y2="190" />
-    <line x1="642" y1="84" x2="642" y2="190" />
-    <line x1="708" y1="84" x2="708" y2="190" />
-  </g>
-  <path d="M454 184 L504 166 L568 145 L640 123 L714 103 L766 89" stroke="#0F766E" stroke-width="2" fill="none" />
-  <path d="M454 180 L766 90" stroke="#475569" stroke-width="1.3" stroke-dasharray="4 3" fill="none" />
-  <text x="612" y="206" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.5" font-weight="600" fill="#334155">Figure 3 · Linear Magnetoresistance ΔR/R(0) vs. Field B</text>
-
-  <text x="424" y="232" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.8" fill="#1E293B">In the high-field regime (B ≥ 0.200 T), relative resistance scales linearly with B,</text>
-  <text x="424" y="249" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.8" fill="#1E293B">yielding R² ≥ 0.999999534 across all fitted bridge measurements and sweeps.</text>
-  <text x="424" y="266" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9.8" fill="#1E293B">Low-current deviation stays within 3% zero-field baseline drift bounds.</text>
-  <text x="612" y="330" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#94A3B8">4</text>
-
-  <!-- Region #1 over Chart + Saved Comment Pill + Teardrop Pin -->
-  <rect x="436" y="77" width="328" height="118" rx="2" fill="#007AFF" fill-opacity="0.10" stroke="#007AFF" stroke-width="2.2" stroke-dasharray="6 4" />
-  <rect x="688" y="96" width="154" height="25" rx="12.5" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#sh-pop)" />
-  <text x="765" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10.5" font-weight="500" fill="#111827">Legend 11pt, avoid overlap</text>
-  <path d="M764 64C771.18 64 777 69.82 777 77C777 84.18 771.18 90 764 90H754.5C752.57 90 751 88.43 751 86.5V77C751 69.82 756.82 64 764 64Z" fill="#007AFF" stroke="#FFFFFF" stroke-width="2" />
-  <text x="764" y="81" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">1</text>
-
-  <!-- Region #2 over Paragraph + Teardrop Pin + Floating Input Popover -->
-  <rect x="418" y="218" width="368" height="60" rx="2" fill="#007AFF" fill-opacity="0.12" stroke="#007AFF" stroke-width="2.2" stroke-dasharray="6 4" />
-  <path d="M786 205C793.18 205 799 210.82 799 218C799 225.18 793.18 231 786 231H776.5C774.57 231 773 229.43 773 227.5V218C773 210.82 778.82 205 786 205Z" fill="#007AFF" stroke="#FFFFFF" stroke-width="2" />
-  <text x="786" y="222" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">2</text>
-
-  <rect x="406" y="176" width="328" height="36" rx="18" fill="#FFFFFF" stroke="#E2E8F0" filter="url(#sh-pop)" />
-  <text x="424" y="198" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11.5" fill="#111827">Add instrument precision uncertainty note</text>
-  <line x1="654" y1="185" x2="654" y2="203" stroke="#007AFF" stroke-width="1.5" />
-  <circle cx="715" cy="194" r="12.5" fill="#007AFF" />
-  <path d="M710 194.2L713.5 197.6L720.2 190.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-
-  <!-- Bottom Dark Selection Bar -->
-  <rect x="384" y="340" width="456" height="38" rx="14" fill="#222224" stroke="#3F3F46" filter="url(#sh-bar)" />
+  <!-- Bottom Codex-style dark floating selection bar -->
+  <rect x="32" y="238" width="252" height="30" rx="10" fill="#1E2025" />
   <g fill="#71717A">
-    <circle cx="399" cy="353" r="1.2" /><circle cx="404" cy="353" r="1.2" />
-    <circle cx="399" cy="359" r="1.2" /><circle cx="404" cy="359" r="1.2" />
-    <circle cx="399" cy="365" r="1.2" /><circle cx="404" cy="365" r="1.2" />
+    <circle cx="44" cy="248" r="1.05" /><circle cx="48" cy="248" r="1.05" />
+    <circle cx="44" cy="253" r="1.05" /><circle cx="48" cy="253" r="1.05" />
+    <circle cx="44" cy="258" r="1.05" /><circle cx="48" cy="258" r="1.05" />
   </g>
-  <text x="415" y="363" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#F4F4F6">2 selected · Drag more or send</text>
-  <rect x="598" y="347" width="24" height="24" rx="7" fill="#007AFF" fill-opacity="0.28" />
-  <rect x="604" y="354" width="12" height="9" rx="2" stroke="#60A5FA" stroke-width="1.3" fill="none" />
-  <circle cx="610" cy="358.5" r="2" stroke="#60A5FA" stroke-width="1.2" fill="none" />
-  <rect x="628" y="347" width="66" height="24" rx="8" fill="#3A3A3F" />
-  <text x="661" y="363" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#FFFFFF">To input</text>
-  <rect x="700" y="347" width="76" height="24" rx="8" fill="#007AFF" />
-  <text x="738" y="363" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">Send (2)</text>
-  <text x="807" y="363" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="500" fill="#D4D4D8">Cancel</text>
+  <text x="58" y="256.5" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10" font-weight="500" fill="#F8FAFC">Ask for changes · 2</text>
+  <rect x="194" y="243" width="46" height="20" rx="7" fill="#2563EB" />
+  <text x="217" y="256" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="9.5" font-weight="600" fill="#FFFFFF">Send</text>
+  <text x="262" y="256.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="9.5" fill="#CBD5E1">Esc</text>
+
+  <!-- Connecting arrow -->
+  <path d="M296 150H318" stroke="#3B82F6" stroke-width="2" stroke-dasharray="4 3" />
+  <path d="M314 145L320 150L314 155" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Right card: Active DSH Conversation receiving crops & structured instructions -->
+  <rect x="324" y="20" width="296" height="260" rx="12" fill="#FFFFFF" stroke="#D5DFF8" stroke-width="1.5" />
+  <path d="M324 32C324 25.3726 329.373 20 336 20H608C614.627 20 620 25.3726 620 32V52H324V32Z" fill="#F8FAFF" />
+  <line x1="324" y1="52" x2="620" y2="52" stroke="#E5E9F5" />
+  <rect x="336" y="26" width="136" height="20" rx="6" fill="#FFFFFF" stroke="#E2E8F8" />
+  <circle cx="348" cy="36" r="4" fill="url(#oa_en_teal)" />
+  <text x="358" y="40" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" font-weight="600" fill="#0F172A">Active chat · Send</text>
+  <rect x="536" y="28" width="72" height="16" rx="8" fill="#EFF6FF" stroke="#BFDBFE" />
+  <text x="572" y="39" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="9.5" font-weight="600" fill="#1D4ED8">HD Crops</text>
+
+  <!-- Auto-cropped region attachment chips -->
+  <rect x="338" y="66" width="128" height="38" rx="8" fill="#F8FAFF" stroke="#DBEAFE" />
+  <rect x="345" y="72" width="32" height="26" rx="5" fill="#EFF6FF" stroke="#93C5FD" />
+  <path d="M349 93L357 87L365 82L373 78" stroke="url(#oa_en_teal)" stroke-width="1.8" stroke-linecap="round" />
+  <text x="384" y="83" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">Region #1</text>
+  <rect x="384" y="89" width="66" height="5" rx="2.5" fill="#CBD5E1" />
+
+  <rect x="476" y="66" width="130" height="38" rx="8" fill="#F8FAFF" stroke="#DBEAFE" />
+  <rect x="483" y="72" width="32" height="26" rx="5" fill="#FFFFFF" stroke="#93C5FD" />
+  <line x1="488" y1="79" x2="510" y2="79" stroke="#64748B" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="488" y1="85" x2="506" y2="85" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="488" y1="91" x2="502" y2="91" stroke="#CBD5E1" stroke-width="1.8" stroke-linecap="round" />
+  <text x="522" y="83" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10" font-weight="600" fill="#1D4ED8">Region #2</text>
+  <rect x="522" y="89" width="68" height="5" rx="2.5" fill="#CBD5E1" />
+
+  <!-- Extraction status pill -->
+  <rect x="338" y="116" width="268" height="34" rx="8" fill="#F8FAFC" stroke="#E2E8F0" />
+  <circle cx="353" cy="133" r="5" fill="#10B981" fill-opacity="0.2" />
+  <circle cx="353" cy="133" r="2.5" fill="#10B981" />
+  <text x="365" y="137" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10.5" fill="#475569">Page coords, extracted text &amp; notes attached</text>
+
+  <!-- Structured prompt skeleton card -->
+  <rect x="338" y="162" width="268" height="66" rx="9" fill="#FFFFFF" stroke="#E2E8F0" />
+  <circle cx="354" cy="177.5" r="3" fill="#2563EB" />
+  <rect x="364" y="174" width="186" height="7" rx="3.5" fill="#334155" fill-opacity="0.72" />
+  <rect x="364" y="188" width="220" height="7" rx="3.5" fill="#64748B" fill-opacity="0.48" />
+  <circle cx="354" cy="205.5" r="3" fill="#2563EB" />
+  <rect x="364" y="202" width="152" height="7" rx="3.5" fill="#10B981" fill-opacity="0.52" />
+
+  <!-- Clean dashed footer -->
+  <rect x="338" y="240" width="268" height="24" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-dasharray="3 3" />
+  <text x="472" y="255.5" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="10" fill="#64748B">Fill composer or send directly · Zero prompt overhead</text>
+
+  <defs>
+    <linearGradient id="oa_en_blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#69B9FF" />
+      <stop offset="1" stop-color="#324DE2" />
+    </linearGradient>
+    <linearGradient id="oa_en_teal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#45E7A4" />
+      <stop offset="1" stop-color="#05909D" />
+    </linearGradient>
+  </defs>
 </svg>
