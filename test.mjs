@@ -188,11 +188,12 @@ test('relativizeDocumentPath handles Windows and POSIX paths', () => {
   );
 });
 
-test('formatAnnotationsPrompt formats single and multi-region prompts with locations, text, and screenshots', () => {
+test('formatAnnotationsPrompt produces Codex-style concise plain text (with quote only when no screenshot)', () => {
   const { mod } = loadClientPlugin();
   const { formatAnnotationsPrompt } = mod._internal;
 
-  const single = formatAnnotationsPrompt({
+  // With screenshot attached: concise file · page + comment only (no raw markdown)
+  const withShot = formatAnnotationsPrompt({
     absolutePath: 'C:\\work\\lab\\report.docx',
     sessionCwd: 'C:\\work\\lab',
     annotations: [
@@ -207,12 +208,27 @@ test('formatAnnotationsPrompt formats single and multi-region prompts with locat
     screenshotIndexById: new Map([['a1', 1]]),
     lang: 'zh',
   });
-  assert.match(single, /\[report\.docx\]\(<report\.docx>\)/);
-  assert.match(single, /第 4 页（区域 x 15%–88%, y 36%–56%）/);
-  assert.match(single, /附件图 #1/);
-  assert.match(single, /> 拟合结果为 R² = 0\.999873/);
-  assert.match(single, /补充不确定度推导步骤/);
+  assert.equal(withShot, 'report.docx · 第 4 页\n补充不确定度推导步骤');
 
+  // Text-only fallback (no screenshot): includes clean `> ...` quote line
+  const textOnly = formatAnnotationsPrompt({
+    absolutePath: 'C:\\work\\lab\\report.docx',
+    sessionCwd: 'C:\\work\\lab',
+    annotations: [
+      {
+        id: 'a1',
+        page: 4,
+        rect: { x: 0.15, y: 0.36, w: 0.73, h: 0.2 },
+        extractedText: '拟合结果为 R² = 0.999873',
+        comment: '补充不确定度推导步骤',
+      },
+    ],
+    screenshotIndexById: new Map(),
+    lang: 'zh',
+  });
+  assert.equal(textOnly, 'report.docx · 第 4 页\n> 拟合结果为 R² = 0.999873\n补充不确定度推导步骤');
+
+  // Multi-region Excel with screenshots attached
   const multi = formatAnnotationsPrompt({
     absolutePath: '/repo/budget.xlsx',
     sessionCwd: '/repo',
@@ -239,11 +255,10 @@ test('formatAnnotationsPrompt formats single and multi-region prompts with locat
     screenshotIndexById: new Map([['s1', 1], ['s2', 2]]),
     lang: 'en',
   });
-  assert.match(multi, /following 2 annotated regions/);
-  assert.match(multi, /### 1\. Sheet "Q4 Summary" · C4:F12/);
-  assert.match(multi, /### 2\. Sheet "Q4 Summary" \(region x 60%–90%, y 50%–75%\)/);
-  assert.match(multi, /Fix tax multiplier to 13%/);
-  assert.match(multi, /Highlight negative margin rows in red/);
+  assert.equal(
+    multi,
+    'budget.xlsx · Q4 Summary (C4:F12)\nFix tax multiplier to 13%\n\nbudget.xlsx · Q4 Summary\nHighlight negative margin rows in red',
+  );
 });
 
 test('computePopoverPlacement flips below near top and aligns horizontally', () => {

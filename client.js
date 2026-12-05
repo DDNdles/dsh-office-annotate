@@ -551,27 +551,15 @@ window.__ModuleLoader__.load({
     }
 
     function formatRegionLocation(annotation, lang = 'en') {
-      const rect = annotation.rect || { x: 0, y: 0, w: 0, h: 0 };
-      const vars = {
-        x1: Math.round(rect.x * 100),
-        x2: Math.round((rect.x + rect.w) * 100),
-        y1: Math.round(rect.y * 100),
-        y2: Math.round((rect.y + rect.h) * 100),
-      };
       if (annotation.page !== null && annotation.page !== undefined) {
-        return translate(lang, 'prompt.pageLoc', { ...vars, page: annotation.page });
+        return translate(lang, 'popover.page', { page: annotation.page });
       }
       if (annotation.sheetName) {
-        if (annotation.cellRef) {
-          return translate(lang, 'prompt.sheetCellLoc', {
-            ...vars,
-            sheet: annotation.sheetName,
-            cell: annotation.cellRef,
-          });
-        }
-        return translate(lang, 'prompt.sheetLoc', { ...vars, sheet: annotation.sheetName });
+        return annotation.cellRef
+          ? `${annotation.sheetName} (${annotation.cellRef})`
+          : annotation.sheetName;
       }
-      return translate(lang, 'prompt.genericLoc', vars);
+      return '';
     }
 
     function formatAnnotationsPrompt({
@@ -586,32 +574,19 @@ window.__ModuleLoader__.load({
         (ann) => ann && typeof ann.comment === 'string' && ann.comment.trim().length > 0,
       );
       if (items.length === 0) return '';
-      const displayPath = relativizeDocumentPath(absolutePath, sessionCwd);
-      const baseName = getFileBasename(displayPath || absolutePath);
-      const fileLink = `[${baseName}](<${displayPath || absolutePath}>)`;
-      const header = items.length === 1
-        ? translate(lang, 'prompt.headerSingle', { file: fileLink })
-        : translate(lang, 'prompt.headerMulti', { file: fileLink, count: items.length });
+      const displayPath = relativizeDocumentPath(absolutePath, sessionCwd) || getFileBasename(absolutePath);
 
-      const blocks = [header];
-      items.forEach((ann, idx) => {
-        const num = idx + 1;
+      const blocks = items.map((ann) => {
         const loc = formatRegionLocation(ann, lang);
-        const lines = [`### ${num}. ${loc}`];
-        const shotNum = screenshotIndexById.get(ann.id);
-        if (shotNum !== undefined) {
-          lines.push(`- ${translate(lang, 'prompt.screenshotRef', { index: shotNum })}`);
+        const title = loc ? `${displayPath} · ${loc}` : displayPath;
+        const lines = [title];
+        const hasScreenshot = screenshotIndexById.has(ann.id);
+        if (!hasScreenshot && includeExtractedText && ann.extractedText && ann.extractedText.trim()) {
+          const singleLine = ann.extractedText.trim().replace(/\s+/g, ' ');
+          lines.push(`> ${singleLine}`);
         }
-        if (includeExtractedText && ann.extractedText && ann.extractedText.trim()) {
-          const quoted = ann.extractedText
-            .trim()
-            .split('\n')
-            .map((line) => `  > ${line}`)
-            .join('\n');
-          lines.push(`- **${translate(lang, 'prompt.selectedText')}**:\n${quoted}`);
-        }
-        lines.push(`- **${translate(lang, 'prompt.request')}**: ${ann.comment.trim()}`);
-        blocks.push(lines.join('\n'));
+        lines.push(ann.comment.trim());
+        return lines.join('\n');
       });
       return blocks.join('\n\n');
     }
@@ -763,10 +738,11 @@ window.__ModuleLoader__.load({
 
       const scaleX = natW / bounds.width;
       const scaleY = natH / bounds.height;
-      const sx = Math.max(0, Math.floor((interLeft - bounds.left) * scaleX));
-      const sy = Math.max(0, Math.floor((interTop - bounds.top) * scaleY));
-      const sw = Math.max(1, Math.min(natW - sx, Math.ceil((interRight - interLeft) * scaleX)));
-      const sh = Math.max(1, Math.min(natH - sy, Math.ceil((interBottom - interTop) * scaleY)));
+      const padCss = 4;
+      const sx = Math.max(0, Math.floor((interLeft - bounds.left - padCss) * scaleX));
+      const sy = Math.max(0, Math.floor((interTop - bounds.top - padCss) * scaleY));
+      const sw = Math.max(1, Math.min(natW - sx, Math.ceil((interRight - interLeft + padCss * 2) * scaleX)));
+      const sh = Math.max(1, Math.min(natH - sy, Math.ceil((interBottom - interTop + padCss * 2) * scaleY)));
 
       const downscale = Math.min(1, MAX_CROP_DIM / Math.max(sw, sh));
       const outW = Math.max(1, Math.round(sw * downscale));
@@ -964,10 +940,18 @@ window.__ModuleLoader__.load({
           }
         }
 
+        const composePrompt = formatAnnotationsPrompt({
+          absolutePath,
+          sessionCwd,
+          annotations: valid,
+          screenshotIndexById: attachedCount > 0 ? screenshotIndexById : new Map(),
+          includeExtractedText: settings.includeExtractedText,
+          lang,
+        });
         const currentDraft = input.state?.getSnapshot?.()?.draft ?? '';
         const nextDraft = currentDraft.trim().length > 0
-          ? `${currentDraft.trimEnd()}\n\n${promptText}`
-          : promptText;
+          ? `${currentDraft.trimEnd()}\n\n${composePrompt}`
+          : composePrompt;
         input.setDraft(nextDraft);
         input.focus?.();
         return { ok: true, mode: 'compose', count: valid.length, shots: attachedCount };
